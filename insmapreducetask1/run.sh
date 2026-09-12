@@ -1,20 +1,26 @@
-#!/bin/bash
+#!/usr/bin/env python3
 
-INPUT=/data/wiki/en_articles_part
-OUTPUT=/tmp/random_ids
+import sys
+import random
 
-STREAMING_JAR=/opt/cloudera/parcels/CDH-6.3.2-1.cdh6.3.2.p0.1605554/jars/hadoop-streaming-3.0.0-cdh6.3.2.jar
+ids = []
 
-hdfs dfs -rm -r -f "$OUTPUT" 2>/dev/null
+for line in sys.stdin:
+    line = line.strip()
 
-yarn jar "$STREAMING_JAR" \
-    -D mapreduce.job.reduces=2 \
-    -input "$INPUT" \
-    -output "$OUTPUT" \
-    -mapper "python3 mapper.py" \
-    -reducer "python3 reducer.py" \
-    -file mapper.py \
-    -file reducer.py \
-    1>/dev/null
+    if not line:
+        continue
 
-hdfs dfs -cat "$OUTPUT"/part-* | head -n 50 || true
+    _, identifier = line.split("\t", 1)
+
+    ids.append(identifier)
+
+i = 0
+
+while i < len(ids):
+    group_size = random.randint(1, 5)
+    group = ids[i:i + group_size]
+
+    print(",".join(group))
+
+    i += group_size
