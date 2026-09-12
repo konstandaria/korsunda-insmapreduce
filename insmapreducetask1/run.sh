@@ -1,19 +1,19 @@
 #!/bin/bash
 
-STREAMING_JAR=$HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar
-
-INPUT=/data/ids_part
+INPUT=/data/wiki/en_articles_part
 OUTPUT=/tmp/random_ids
 
-hdfs dfs -rm -r -f $OUTPUT
+STREAMING_JAR=/opt/cloudera/parcels/CDH-6.3.2-1.cdh6.3.2.p0.1605554/jars/hadoop-streaming-3.0.0-cdh6.3.2.jar
 
-hadoop jar $STREAMING_JAR \
-    -D mapreduce.job.reduces=1 \
-    -input $INPUT \
-    -output $OUTPUT \
+hdfs dfs -rm -r -f "$OUTPUT" 2>/dev/null
+
+yarn jar "$STREAMING_JAR" \
+    -D mapreduce.job.reduces=2 \
+    -input "$INPUT" \
+    -output "$OUTPUT" \
     -mapper "python3 mapper.py" \
     -reducer "python3 reducer.py" \
     -file mapper.py \
     -file reducer.py
 
-hdfs dfs -cat $OUTPUT/part-* | head -n 50
+hdfs dfs -cat "$OUTPUT"/part-* | head -n 50
