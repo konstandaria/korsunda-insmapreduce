@@ -14,6 +14,7 @@ yarn jar "$STREAMING_JAR" \
     -mapper "python3 mapper.py" \
     -reducer "python3 reducer.py" \
     -file mapper.py \
-    -file reducer.py
+    -file reducer.py \
+    1>/dev/null
 
-hdfs dfs -cat "$OUTPUT"/part-* | head -n 50
+hdfs dfs -cat "$OUTPUT"/part-* | head -n 50 || true
