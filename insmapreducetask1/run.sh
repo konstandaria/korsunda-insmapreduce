@@ -1,6 +1,6 @@
 #!/bin/bash
 
-INPUT=/data/ids_part
+INPUT=/data/ids
 OUTPUT=/tmp/random_ids
 
 STREAMING_JAR=/opt/cloudera/parcels/CDH-6.3.2-1.cdh6.3.2.p0.1605554/jars/hadoop-streaming-3.0.0-cdh6.3.2.jar
